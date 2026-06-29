@@ -45,7 +45,7 @@ public final class Glavna {
         izbornik.put("11", Map.entry("Java 25 · PEM Encodings (JEP 470, preview)",           PemDemo::run));
 
         // Bez interaktivne konzole (npr. CI) ili uz argument "all" → pokreni sve
-        boolean interaktivno = System.console() != null && args.length == 0;
+        boolean interaktivno = args.length == 1;
         if (!interaktivno) {
             pokreniSve(izbornik);
             return;
