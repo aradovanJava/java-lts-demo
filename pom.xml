@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>hr.javalts</groupId>
+    <artifactId>java-lts-demo</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>Java LTS Demo (17 → 21 → 25)</name>
+    <description>
+        Runnable primjeri novih funkcionalnosti iz Jave 21 i Jave 25 u odnosu na Javu 17.
+        Prati prezentaciju "Java LTS evolucija 17 → 21 → 25".
+    </description>
+
+    <properties>
+        <maven.compiler.release>25</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Glavna ulazna klasa (interaktivni izbornik) -->
+        <exec.mainClass>hr.javalts.Glavna</exec.mainClass>
+    </properties>
+
+    <build>
+        <finalName>java-lts-demo</finalName>
+        <plugins>
+            <!-- Kompajliranje za JDK 25 + omogućene PREVIEW značajke
+                 (potrebno za Structured Concurrency / JEP 505 i PEM / JEP 470) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>25</release>
+                    <compilerArgs>
+                        <arg>--enable-preview</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+
+            <!-- Pokretanje: mvn -q compile exec:exec
+                 Koristi exec (a ne java) jer JVM-u treba proslijediti zastavicu enable-preview -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <executable>${java.home}/bin/java</executable>
+                    <arguments>
+                        <argument>--enable-preview</argument>
+                        <argument>-classpath</argument>
+                        <classpath/>
+                        <argument>${exec.mainClass}</argument>
+                    </arguments>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
